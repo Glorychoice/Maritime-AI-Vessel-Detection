@@ -1,1 +1,3 @@
 results/*.html linguist-detectable=false
+results/*.html linguist-vendored=true
+results/*.html linguist-generated=true
