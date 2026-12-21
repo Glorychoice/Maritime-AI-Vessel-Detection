@@ -1,9 +1,13 @@
 """
 Train an Isolation Forest anomaly detection model on processed AIS data.
-Outputs predictions and anomaly scores to data/processed/ais_anomalies.csv
+Saves predictions, anomaly scores, and the trained model artifact.
+Outputs:
+  - data/processed/ais_anomalies.csv
+  - results/isolation_forest_model.joblib
 """
 
 from pathlib import Path
+import joblib
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
@@ -12,9 +16,13 @@ from sklearn.preprocessing import StandardScaler
 def main():
     input_path = Path("data/processed/ais_processed.csv")
     output_path = Path("data/processed/ais_anomalies.csv")
+    results_dir = Path("results")
+    results_dir.mkdir(parents=True, exist_ok=True)
 
     if not input_path.exists():
-        raise FileNotFoundError(f"Missing processed data: {input_path}. Run data_processing.py first.")
+        raise FileNotFoundError(
+            f"Missing processed data: {input_path}. Run data_processing.py first."
+        )
 
     df = pd.read_csv(input_path)
     print(f"Loaded processed dataset: {len(df)} records")
@@ -36,24 +44,30 @@ def main():
     X_scaled = scaler.fit_transform(X)
 
     # Train Isolation Forest
-    # contamination=0.02 approximates ~2% expected anomalies
     model = IsolationForest(
         n_estimators=200,
         contamination=0.02,
         random_state=42,
-        n_jobs=-1
+        n_jobs=-1,
     )
     model.fit(X_scaled)
+
+    # Save the trained model, scaler, and feature list
+    model_path = results_dir / "isolation_forest_model.joblib"
+    joblib.dump(
+        {"model": model, "scaler": scaler, "features": feature_cols},
+        model_path,
+    )
+    print(f"Saved trained model to: {model_path}")
 
     # Predict: 1 = normal, -1 = anomaly
     raw_pred = model.predict(X_scaled)
     df["Predicted_Anomaly"] = (raw_pred == -1).astype(int)
 
     # Anomaly score: higher means more unusual
-    # score_samples returns negative values; invert so larger = more anomalous
     df["Anomaly_Score"] = -model.score_samples(X_scaled)
 
-    # Normalised relative score (0 to 1) for easier display (NOT a calibrated probability)
+    # Normalised relative score (0 to 1) for display (NOT a calibrated probability)
     scores = df["Anomaly_Score"]
     df["Relative_Anomaly_Score"] = (
         (scores - scores.min()) / (scores.max() - scores.min())
@@ -64,16 +78,17 @@ def main():
 
     total = len(df)
     flagged = int(df["Predicted_Anomaly"].sum())
-    print(f"\nIsolation Forest training complete.")
+    print("\nIsolation Forest training complete.")
     print(f"Total records: {total}")
     print(f"Flagged anomalies: {flagged} ({flagged / total * 100:.2f}%)")
     print(f"Average anomaly score: {df['Anomaly_Score'].mean():.4f}")
     print(f"Max anomaly score: {df['Anomaly_Score'].max():.4f}")
 
-    # Quick breakdown if ground truth exists
     if "Injected_Anomaly" in df.columns:
         actual = int(df["Injected_Anomaly"].sum())
-        overlap = int(((df["Injected_Anomaly"] == 1) & (df["Predicted_Anomaly"] == 1)).sum())
+        overlap = int(
+            ((df["Injected_Anomaly"] == 1) & (df["Predicted_Anomaly"] == 1)).sum()
+        )
         print(f"Benchmark ground-truth anomalies: {actual}")
         print(f"Correctly flagged ground-truth anomalies: {overlap}")
 
