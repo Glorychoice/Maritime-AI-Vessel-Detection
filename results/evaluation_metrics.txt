@@ -1,0 +1,20 @@
+MODEL EVALUATION REPORT
+=======================
+Total records evaluated: 2000
+Ground-truth anomalies: 33
+Predicted anomalies: 40
+
+Metrics (Anomaly class = 1):
+- Accuracy : 0.9755 (97.55%)
+- Precision: 0.3000 (30.00%)
+- Recall   : 0.3636 (36.36%)
+- F1-score : 0.3288 (32.88%)
+
+Confusion Matrix:
+- True Negatives  (TN): 1939
+- False Positives (FP): 28
+- False Negatives (FN): 21
+- True Positives  (TP): 12
+
+Note: Isolation Forest anomaly scores are relative outlier scores,
+not calibrated probabilities.

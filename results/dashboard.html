@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maritime AI Vessel Monitoring Dashboard</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #0f172a; color: #e2e8f0; }
+  h1 { color: #38bdf8; }
+  .cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .card { background: #1e293b; padding: 16px 22px; border-radius: 10px; min-width: 180px; border-left: 4px solid #38bdf8; }
+  .card.red { border-left-color: #ef4444; }
+  .card.green { border-left-color: #22c55e; }
+  .label { font-size: 13px; color: #94a3b8; }
+  .value { font-size: 26px; font-weight: bold; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #1e293b; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 13px; }
+  th { background: #334155; color: #38bdf8; }
+  iframe { width: 100%; height: 600px; border: none; border-radius: 10px; margin-top: 20px; background: white; }
+</style>
+</head>
+<body>
+  <h1>AI-Based Maritime Vessel Behaviour Detection Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">Total Vessels Monitored</div>
+      <div class="value">25</div>
+    </div>
+    <div class="card green">
+      <div class="label">Normal Vessel Movements</div>
+      <div class="value">1960</div>
+    </div>
+    <div class="card red">
+      <div class="label">Unusual Movements Detected</div>
+      <div class="value">40</div>
+    </div>
+    <div class="card">
+      <div class="label">Total Records</div>
+      <div class="value">2000</div>
+    </div>
+    <div class="card">
+      <div class="label">Avg Speed / Avg Direction</div>
+      <div class="value">10.8 kn / 162&deg;</div>
+    </div>
+    <div class="card">
+      <div class="label">Max Speed</div>
+      <div class="value">41.9 kn</div>
+    </div>
+  </div>
+
+  <h2>Latest Vessel Locations, Speed &amp; Direction</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>MMSI</th>
+        <th>Latest Timestamp</th>
+        <th>Latitude</th>
+        <th>Longitude</th>
+        <th>Speed (kn)</th>
+        <th>Course</th>
+        <th>Flagged Anomaly</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+            <td>200000000</td>
+            <td>2026-01-01 21:10:00</td>
+            <td>51.6871</td>
+            <td>0.0242</td>
+            <td>8.33</td>
+            <td>259.5&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200001111</td>
+            <td>2026-01-01 21:25:00</td>
+            <td>49.8974</td>
+            <td>7.5184</td>
+            <td>11.23</td>
+            <td>144.2&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200002222</td>
+            <td>2026-01-01 21:40:00</td>
+            <td>54.7377</td>
+            <td>7.9358</td>
+            <td>16.35</td>
+            <td>33.5&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200003333</td>
+            <td>2026-01-01 21:55:00</td>
+            <td>49.8558</td>
+            <td>7.2812</td>
+            <td>8.99</td>
+            <td>131.4&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200004444</td>
+            <td>2026-01-01 22:10:00</td>
+            <td>53.0521</td>
+            <td>6.7411</td>
+            <td>9.04</td>
+            <td>49.6&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200005555</td>
+            <td>2026-01-01 22:25:00</td>
+            <td>54.3068</td>
+            <td>4.2115</td>
+            <td>14.01</td>
+            <td>2.0&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200006666</td>
+            <td>2026-01-01 22:40:00</td>
+            <td>50.3163</td>
+            <td>0.6203</td>
+            <td>12.59</td>
+            <td>231.4&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200007777</td>
+            <td>2026-01-01 22:55:00</td>
+            <td>50.0281</td>
+            <td>3.5806</td>
+            <td>8.69</td>
+            <td>183.4&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200008888</td>
+            <td>2026-01-01 23:10:00</td>
+            <td>49.5577</td>
+            <td>3.2420</td>
+            <td>8.39</td>
+            <td>201.6&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200009999</td>
+            <td>2026-01-01 23:25:00</td>
+            <td>51.6979</td>
+            <td>1.3414</td>
+            <td>8.16</td>
+            <td>256.4&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200011110</td>
+            <td>2026-01-01 23:40:00</td>
+            <td>53.3328</td>
+            <td>3.9432</td>
+            <td>6.87</td>
+            <td>349.1&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200012221</td>
+            <td>2026-01-01 23:55:00</td>
+            <td>49.6234</td>
+            <td>3.2988</td>
+            <td>9.22</td>
+            <td>166.7&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200013332</td>
+            <td>2026-01-02 00:10:00</td>
+            <td>54.3376</td>
+            <td>3.8026</td>
+            <td>9.93</td>
+            <td>4.6&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200014443</td>
+            <td>2026-01-02 00:25:00</td>
+            <td>51.6248</td>
+            <td>7.9757</td>
+            <td>11.37</td>
+            <td>104.0&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200015554</td>
+            <td>2026-01-02 00:40:00</td>
+            <td>54.8577</td>
+            <td>5.1894</td>
+            <td>11.61</td>
+            <td>15.0&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200016665</td>
+            <td>2026-01-02 00:55:00</td>
+            <td>54.8310</td>
+            <td>5.3702</td>
+            <td>16.42</td>
+            <td>18.1&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200017776</td>
+            <td>2026-01-02 01:10:00</td>
+            <td>52.0036</td>
+            <td>2.0066</td>
+            <td>8.59</td>
+            <td>291.1&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200018887</td>
+            <td>2026-01-02 01:25:00</td>
+            <td>50.0754</td>
+            <td>0.0511</td>
+            <td>17.20</td>
+            <td>241.0&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200019998</td>
+            <td>2026-01-02 01:40:00</td>
+            <td>51.9606</td>
+            <td>7.3445</td>
+            <td>8.98</td>
+            <td>102.7&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200021109</td>
+            <td>2026-01-02 01:55:00</td>
+            <td>53.9219</td>
+            <td>0.8304</td>
+            <td>14.41</td>
+            <td>313.3&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200022220</td>
+            <td>2026-01-02 02:10:00</td>
+            <td>51.1013</td>
+            <td>6.6614</td>
+            <td>10.17</td>
+            <td>121.3&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200023331</td>
+            <td>2026-01-02 02:25:00</td>
+            <td>54.0204</td>
+            <td>5.9095</td>
+            <td>11.53</td>
+            <td>33.0&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200024442</td>
+            <td>2026-01-02 02:40:00</td>
+            <td>52.2763</td>
+            <td>6.8189</td>
+            <td>9.58</td>
+            <td>87.1&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200025553</td>
+            <td>2026-01-02 02:55:00</td>
+            <td>50.2947</td>
+            <td>3.0768</td>
+            <td>6.96</td>
+            <td>206.9&deg;</td>
+            <td>0</td>
+        </tr>
+        
+        <tr>
+            <td>200026664</td>
+            <td>2026-01-02 03:10:00</td>
+            <td>50.8886</td>
+            <td>0.3389</td>
+            <td>11.82</td>
+            <td>248.1&deg;</td>
+            <td>0</td>
+        </tr>
+        
+    </tbody>
+  </table>
+
+  <h2>Interactive Vessel Tracking Map</h2>
+  <iframe src="vessel_map.html"></iframe>
+</body>
+</html>
